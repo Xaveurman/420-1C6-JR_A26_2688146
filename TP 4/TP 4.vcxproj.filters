@@ -15,7 +15,7 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="TP 4.cpp">
+    <ClCompile Include="TP4_Blanchette_2688146.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
     <ClCompile Include="C:\Users\Xavier\Downloads\420-1C6-JR_TP4_V1\Chaine.cpp">

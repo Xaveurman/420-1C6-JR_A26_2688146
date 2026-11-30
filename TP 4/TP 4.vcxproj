@@ -146,7 +146,7 @@
     <ClCompile Include="Livre.cpp" />
     <ClCompile Include="Membre.cpp" />
     <ClCompile Include="Reservation.cpp" />
-    <ClCompile Include="TP 4.cpp" />
+    <ClCompile Include="TP4_Blanchette_2688146.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="C:\Users\Xavier\Downloads\420-1C6-JR_TP4_V1\emprunts.txt" />
