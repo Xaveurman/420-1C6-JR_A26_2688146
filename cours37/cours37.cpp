@@ -30,7 +30,7 @@ vector<string> split(const string& chaine, char delimiteur);
 void testerConversionEntier(const string& chaine);
 void testerConversionDouble(const string& chaine);
 
-vector<Etudiant> lireFichierEtudiants(const string& nomFichier);
+vector<Etudiant> lireFichierEmprunt(const string& nomFichier);
 void sauvegarderFichierEtudiantsValides(const string& nomFichier, const vector<Etudiant>& etudiants);
 
 int main(int argc, char* argv[])
@@ -286,7 +286,7 @@ int main(int argc, char* argv[])
 		cout << "\n--- Lire structures depuis un fichier texte ---\n\n";
 
 		// TODO: Lire le fichier CSV et convertir les lignes en Etudiants "etudiants.csv"
-		vector<Etudiant> etudiants = lireFichierEtudiants(FICHIER_ETUDIANTS_LECTURE);
+		vector<Etudiant> etudiants = lireFichierEmprunt(FICHIER_ETUDIANTS_LECTURE);
 
 		// Afficher les étudiants valides qui ont pu être lus depuis le fichier
 		cout << format("\n{} etudiants valides lus depuis le fichier 'etudiants.csv' :\n", etudiants.size());
@@ -416,7 +416,7 @@ vector<string> split(const string& chaine, char delimiteur)
 	return tokens;
 }
 
-vector<Etudiant> lireFichierEtudiants(const string& nomFichier)
+vector<Etudiant> lireFichierEmprunt(const string& nomFichier)
 {
 	// Créer un vecteur vide afin d'ajouter chaque ligne de données
 	vector<Etudiant> etudiants;

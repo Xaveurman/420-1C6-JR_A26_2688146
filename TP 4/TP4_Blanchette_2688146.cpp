@@ -21,7 +21,9 @@
 void afficherMenu(string& message);
 using namespace std;
 
-vector<emprunt> lireFichierEtudiants(const string& nomFichier);
+vector<emprunt> lireFichierEmprunt(const string& nomFichier);
+vector<livre> lireFichierLivre(const string& nomFichier);
+vector<membre> lireFichierMembre(const string& nomFichier);
 
 int main()
 {
@@ -29,44 +31,77 @@ int main()
 	setlocale(LC_ALL, "fr_CA.UTF-8");
 	afficherMenu(message);
 
-	vector<emprunt> etudiants = lireFichierEtudiants(FICHIER_EMPRUNT_LECTURE);
 
-	for (size_t i = 0; i < etudiants.size(); i++)
+	// EMPRUNT LIVRE
+	vector<emprunt> empruntLivre = lireFichierEmprunt(FICHIER_EMPRUNT_LECTURE);
+
+	for (size_t i = 0; i < empruntLivre.size(); i++)
 	{
-		cout << format("etudiants[{}] - Prenom: {}, Nom : {}, Age : {}\n",
+		cout << format("[{}] - Id livre : {}, Id Membre : {}, Jour de l'emprunt : {}\n",
 			i,
-			etudiants[i].identifiantLivre,
-			etudiants[i].identifiantMembre,
-			etudiants[i].dateDebutEmprunt );
+			empruntLivre[i].identifiantLivre,
+			empruntLivre[i].identifiantMembre,
+			empruntLivre[i].dateDebutEmprunt );
+	}
+
+
+
+	// LIVRES DISPONIBLE
+	vector<livre> infoLivre = lireFichierLivre(FICHIER_LIVRE_LECTURE);
+
+	for (size_t i = 0; i < infoLivre.size(); i++)
+	{
+		cout << format("[{}] - Id livre : {}, nom du Livre : {}, auteur : {}, genre du livre : {}, date publication : {}, Nombre copie : {}\n",
+			i,
+			infoLivre[i].identifiantLivre,
+			infoLivre[i].nomLivre,
+			infoLivre[i].auteur,
+			infoLivre[i].typeLivre,
+			infoLivre[i].datePublication,
+			infoLivre[i].nombreCopie);
+	}
+
+	
+
+	vector<membre> listeMembre = lireFichierMembre(FICHIER_MEMBRE_LECTURE);
+
+	for (size_t i = 0; i < listeMembre.size(); i++)
+	{
+		cout << format("[{}] - Id membre : {}, nom membre : {}, numero de telephone : {}, type membre : {}, amende : {:.3f}\n",
+			i,
+			listeMembre[i].identifiantMembre,
+			listeMembre[i].nomMembre,
+			listeMembre[i].numeroTelephone,
+			listeMembre[i].typeMembre,
+			listeMembre[i].amende);
 	}
 
 	return 0;
 
 }
 
-
-vector<emprunt> lireFichierEtudiants(const string& nomFichier)
+vector<emprunt> lireFichierEmprunt(const string& nomFichier)
 {
 	// Créer un vecteur pour ajouter données
-	vector<emprunt> etudiants;
+	vector<emprunt> Emprunts;
 
 	// lire le fichier
-	ifstream fichierEtudiants;
-	fichierEtudiants.open(nomFichier, ios::in);
+	ifstream fichierEmprunt;
+	fichierEmprunt.open(nomFichier, ios::in);
 
 	// verifier que le fichier existe
-	if (!fichierEtudiants.is_open())
+	if (!fichierEmprunt.is_open())
 	{
 		cout << format("Erreur : impossible d'ouvrir le fichier {} en lecture.\n", nomFichier);
-		return etudiants;
+		return Emprunts;
 	}
 
 	int compteurLigne = 0;
 	string ligne;
-	while (getline(fichierEtudiants, ligne))
+	while (getline(fichierEmprunt, ligne))
 	{
 		++compteurLigne;
-		
+
 		vector<string> tokens = split(ligne, '|');
 
 		if (tokens.size() != 3)
@@ -75,27 +110,167 @@ vector<emprunt> lireFichierEtudiants(const string& nomFichier)
 			continue;
 		}
 
-		emprunt etudiant;
+		emprunt empruntLivre;
 
-		if (!tryParseInt(tokens[0], etudiant.identifiantLivre))
+		if (!tryParseInt(tokens[0], empruntLivre.identifiantLivre))
 		{
 			cout << format("Erreur : Ligne {} - Identifiant livre '{}' invalide.\n", compteurLigne, tokens[0]);
 			continue;
 		}
 
-			if (!tryParseInt(tokens[1], etudiant.identifiantMembre))
-			{
-				cout << format("Erreur : Ligne {} - Identifiant membre '{}' invalide.\n", compteurLigne, tokens[1]);
-				continue;
-			}
-		if (!tryParseInt(tokens[2], etudiant.dateDebutEmprunt))
+		if (!tryParseInt(tokens[1], empruntLivre.identifiantMembre))
+		{
+			cout << format("Erreur : Ligne {} - Identifiant membre '{}' invalide.\n", compteurLigne, tokens[1]);
+			continue;
+		}
+		if (!tryParseInt(tokens[2], empruntLivre.dateDebutEmprunt))
 		{
 			cout << format("Erreur : Ligne {} - Date debut emprunt '{}' invalide.\n", compteurLigne, tokens[2]);
 			continue;
 		}
 
-		etudiants.push_back(etudiant);
+		Emprunts.push_back(empruntLivre);
 	}
 
-	return etudiants;
+	return Emprunts;
+}
+
+
+vector<livre> lireFichierLivre(const string& nomFichier)
+{
+	// Créer un vecteur pour ajouter données
+	vector<livre> livres;
+
+	// lire le fichier
+	ifstream fichierLivre;
+	fichierLivre.open(nomFichier, ios::in);
+
+	// verifier que le fichier existe
+	if (!fichierLivre.is_open())
+	{
+		cout << format("Erreur : impossible d'ouvrir le fichier {} en lecture.\n", nomFichier);
+		return livres;
+	}
+
+	int compteurLigne = 0;
+	string ligne;
+	while (getline(fichierLivre, ligne))
+	{
+		++compteurLigne;
+		
+		vector<string> tokens = split(ligne, ';');
+
+		if (tokens.size() != 6)
+		{
+			cout << format("Erreur : Ligne {} - Nombre delimiteurs invalide: {} - {}\n", compteurLigne, tokens.size(), ligne);
+			continue;
+		}
+
+		livre infoLivre;
+
+		if (!tryParseInt(tokens[0], infoLivre.identifiantLivre))
+		{
+			cout << format("Erreur : Ligne {} - Identifiant livre '{}' invalide.\n", compteurLigne, tokens[0]);
+			continue;
+		}
+
+			infoLivre.nomLivre = tokens[1];
+			if (infoLivre.nomLivre.empty())
+			{
+				cout << format("Erreur : Ligne {} - Nom vide.\n", compteurLigne);
+				continue;
+			}
+			infoLivre.auteur = tokens[2];
+			if (infoLivre.auteur.empty())
+			{
+				cout << format("Erreur : Ligne {} - Auteur vide.\n", compteurLigne);
+				continue;
+			}
+			if (!tryParseInt(tokens[3], infoLivre.typeLivre))
+			{
+				cout << format("Erreur : Ligne {} - type de livre '{}' invalide.\n", compteurLigne, tokens[3]);
+				continue;
+			}
+			if (!tryParseInt(tokens[4], infoLivre.datePublication))
+			{
+				cout << format("Erreur : Ligne {} - date publication '{}' invalide.\n", compteurLigne, tokens[4]);
+				continue;
+			}
+			if (!tryParseInt(tokens[5], infoLivre.nombreCopie))
+			{
+				cout << format("Erreur : Ligne {} - nombre copie '{}' invalide.\n", compteurLigne, tokens[5]);
+				continue;
+			}
+
+		livres.push_back(infoLivre);
+	}
+
+	return livres;
+}
+
+vector<membre> lireFichierMembre(const string& nomFichier)
+{
+	// Créer un vecteur pour ajouter données
+	vector<membre> membreinfo;
+
+	// lire le fichier
+	ifstream fichierMembre;
+	fichierMembre.open(nomFichier, ios::in);
+
+	// verifier que le fichier existe
+	if (!fichierMembre.is_open())
+	{
+		cout << format("Erreur : impossible d'ouvrir le fichier {} en lecture.\n", nomFichier);
+		return membreinfo;
+	}
+
+	int compteurLigne = 0;
+	string ligne;
+	while (getline(fichierMembre, ligne))
+	{
+		++compteurLigne;
+
+		vector<string> tokens = split(ligne, ',');
+
+		if (tokens.size() != 5)
+		{
+			cout << format("Erreur : Ligne {} - Nombre delimiteurs invalide: {} - {}\n", compteurLigne, tokens.size(), ligne);
+			continue;
+		}
+
+		membre listeMembre;
+
+		if (!tryParseInt(tokens[0], listeMembre.identifiantMembre))
+		{
+			cout << format("Erreur : Ligne {} - Identifiant membre '{}' invalide.\n", compteurLigne, tokens[0]);
+			continue;
+		}
+
+		listeMembre.nomMembre = tokens[1];
+		if (listeMembre.nomMembre.empty())
+		{
+			cout << format("Erreur : Ligne {} - Nom membre vide.\n", compteurLigne);
+			continue;
+		}
+		listeMembre.numeroTelephone = tokens[2];
+		if (listeMembre.numeroTelephone.empty())
+		{
+			cout << format("Erreur : Ligne {} - numero de telephone vide.\n", compteurLigne);
+			continue;
+		}
+		if (!tryParseInt(tokens[3], listeMembre.typeMembre))
+		{
+			cout << format("Erreur : Ligne {} - type de membre '{}' invalide.\n", compteurLigne, tokens[3]);
+			continue;
+		}
+		if (!tryParseDouble(tokens[4], listeMembre.amende))
+		{
+			cout << format("Erreur : Ligne {} - amende '{}' invalide.\n", compteurLigne, tokens[4]);
+			continue;
+		}
+
+		membreinfo.push_back(listeMembre);
+	}
+
+	return membreinfo;
 }
