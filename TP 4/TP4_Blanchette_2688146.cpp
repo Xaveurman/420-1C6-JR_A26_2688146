@@ -18,22 +18,27 @@
 #include "Reservation.h"
 #include "Structs.h"
 
-void afficherMenu(string& message);
 using namespace std;
+// 
+vector<emprunt> lireFichierEmprunt(const string& nomFichier, int& compteurEmprunt);
+vector<livre> lireFichierLivre(const string& nomFichier, int& compteurLivre);
+vector<membre> lireFichierMembre(const string& nomFichier, int& compteurMembre);
+vector<reservation> lireFichierReservation(const string& nomFichier, int& compteurReservation);
 
-vector<emprunt> lireFichierEmprunt(const string& nomFichier);
-vector<livre> lireFichierLivre(const string& nomFichier);
-vector<membre> lireFichierMembre(const string& nomFichier);
+bool tryParseInt(const string& chaine, int& entier);
+bool tryParseDouble(const string& chaine, double& nombreVirgule);
 
 int main()
 {
-	string message = "";
 	setlocale(LC_ALL, "fr_CA.UTF-8");
-	afficherMenu(message);
 
+	int compteurEmprunt = 0;
+	int compteurLivre = 0;
+	int compteurMembre = 0;
+	int compteurReservation = 0;
 
 	// EMPRUNT LIVRE
-	vector<emprunt> empruntLivre = lireFichierEmprunt(FICHIER_EMPRUNT_LECTURE);
+	vector<emprunt> empruntLivre = lireFichierEmprunt(FICHIER_EMPRUNT_LECTURE, compteurEmprunt);
 
 	for (size_t i = 0; i < empruntLivre.size(); i++)
 	{
@@ -47,7 +52,7 @@ int main()
 
 
 	// LIVRES DISPONIBLE
-	vector<livre> infoLivre = lireFichierLivre(FICHIER_LIVRE_LECTURE);
+	vector<livre> infoLivre = lireFichierLivre(FICHIER_LIVRE_LECTURE, compteurLivre);
 
 	for (size_t i = 0; i < infoLivre.size(); i++)
 	{
@@ -62,12 +67,12 @@ int main()
 	}
 
 	
-
-	vector<membre> listeMembre = lireFichierMembre(FICHIER_MEMBRE_LECTURE);
+	// Liste Membre
+	vector<membre> listeMembre = lireFichierMembre(FICHIER_MEMBRE_LECTURE, compteurMembre);
 
 	for (size_t i = 0; i < listeMembre.size(); i++)
 	{
-		cout << format("[{}] - Id membre : {}, nom membre : {}, numero de telephone : {}, type membre : {}, amende : {:.3f}\n",
+		cout << format("[{}] - Id membre : {}, nom membre : {}, numero de telephone : {}, type membre : {}, amende : {:.2f}\n",
 			i,
 			listeMembre[i].identifiantMembre,
 			listeMembre[i].nomMembre,
@@ -76,11 +81,49 @@ int main()
 			listeMembre[i].amende);
 	}
 
-	return 0;
+	
+	// reservatuion livre
+	vector<reservation> reservationLivre = lireFichierReservation(FICHIER_RESERVATION_LECTURE, compteurReservation);
+
+	for (size_t i = 0; i < reservationLivre.size(); i++)
+	{
+		cout << format("[{}] - Identifiant membre : {}, identifiant Membre : {}\n",
+			i,
+			reservationLivre[i].identifiantLivre,
+			reservationLivre[i].identifiantMembre);
+
+	}
+
+	// affichage
+	cout << "**************************************************************\n";
+	cout << "*              Systeme de gestion de bibliotheque            *\n";
+	cout << "*              Par Xavier Blanchette (2688146)               *\n";
+	cout << "**************************************************************\n\n";
+
+	cout << "Date : 2026 / 11 / 26 (Jour 330) # Programme débute toujours au jour 330\n\n";
+
+		// Affichage des messages d’erreurs lors de la lecture des fichiers\n\n";
+
+	cout << "Contenu de la Bibliotheque :\n";
+	cout << format("- {} livres\n", compteurLivre);
+	cout << format("- {} membres\n", compteurMembre);
+	cout << format("- {} emprunts actifs\n", compteurEmprunt);
+	cout << format("- {} reservations actives\n\n",compteurReservation);
+
+	cout << "-- - Menu principal-- -\n\n";
+
+	cout << "1) Gestion des livres\n";
+	cout << "2) Gestion des membres\n";
+	cout << "3) Emprunts et reservations\n\n";
+
+	cout << "0) Sauvegarder et quitter\n\n";
+
+	cout << "Entrer votre choix :";
+
 
 }
-
-vector<emprunt> lireFichierEmprunt(const string& nomFichier)
+// lire le fichier emprunts.txt
+vector<emprunt> lireFichierEmprunt(const string& nomFichier, int& compteurEmprunt)
 {
 	// Créer un vecteur pour ajouter données
 	vector<emprunt> Emprunts;
@@ -88,6 +131,8 @@ vector<emprunt> lireFichierEmprunt(const string& nomFichier)
 	// lire le fichier
 	ifstream fichierEmprunt;
 	fichierEmprunt.open(nomFichier, ios::in);
+
+
 
 	// verifier que le fichier existe
 	if (!fichierEmprunt.is_open())
@@ -101,9 +146,9 @@ vector<emprunt> lireFichierEmprunt(const string& nomFichier)
 	while (getline(fichierEmprunt, ligne))
 	{
 		++compteurLigne;
-
+		// séparer chaque une des variables
 		vector<string> tokens = split(ligne, '|');
-
+		// verifier si il y a bien 3 varriable dans une ligne
 		if (tokens.size() != 3)
 		{
 			cout << format("Erreur : Ligne {} - Nombre delimiteurs invalide: {} - {}\n", compteurLigne, tokens.size(), ligne);
@@ -111,7 +156,7 @@ vector<emprunt> lireFichierEmprunt(const string& nomFichier)
 		}
 
 		emprunt empruntLivre;
-
+		// verifer si les lignes de données sont bonnes
 		if (!tryParseInt(tokens[0], empruntLivre.identifiantLivre))
 		{
 			cout << format("Erreur : Ligne {} - Identifiant livre '{}' invalide.\n", compteurLigne, tokens[0]);
@@ -129,14 +174,15 @@ vector<emprunt> lireFichierEmprunt(const string& nomFichier)
 			continue;
 		}
 
+		// compter le nombre de fois que une ligne d'emprunt de livre est bonne 
+		compteurEmprunt += 1;
 		Emprunts.push_back(empruntLivre);
 	}
 
 	return Emprunts;
 }
-
-
-vector<livre> lireFichierLivre(const string& nomFichier)
+// lire fichier livres.txt
+vector<livre> lireFichierLivre(const string& nomFichier, int& compteurLivre)
 {
 	// Créer un vecteur pour ajouter données
 	vector<livre> livres;
@@ -157,9 +203,9 @@ vector<livre> lireFichierLivre(const string& nomFichier)
 	while (getline(fichierLivre, ligne))
 	{
 		++compteurLigne;
-		
+		// séparer chaque une des variables
 		vector<string> tokens = split(ligne, ';');
-
+		// verifier si il y a bien 6 varriable dans une ligne
 		if (tokens.size() != 6)
 		{
 			cout << format("Erreur : Ligne {} - Nombre delimiteurs invalide: {} - {}\n", compteurLigne, tokens.size(), ligne);
@@ -167,7 +213,7 @@ vector<livre> lireFichierLivre(const string& nomFichier)
 		}
 
 		livre infoLivre;
-
+		// verifer si les lignes de données sont bonnes
 		if (!tryParseInt(tokens[0], infoLivre.identifiantLivre))
 		{
 			cout << format("Erreur : Ligne {} - Identifiant livre '{}' invalide.\n", compteurLigne, tokens[0]);
@@ -201,14 +247,15 @@ vector<livre> lireFichierLivre(const string& nomFichier)
 				cout << format("Erreur : Ligne {} - nombre copie '{}' invalide.\n", compteurLigne, tokens[5]);
 				continue;
 			}
-
+			// compter le nombre de fois que une ligne de livre est bonne 
+			compteurLivre += 1;
 		livres.push_back(infoLivre);
 	}
 
 	return livres;
 }
-
-vector<membre> lireFichierMembre(const string& nomFichier)
+// lire fichier membres.csv
+vector<membre> lireFichierMembre(const string& nomFichier, int& compteurMembre)
 {
 	// Créer un vecteur pour ajouter données
 	vector<membre> membreinfo;
@@ -229,9 +276,9 @@ vector<membre> lireFichierMembre(const string& nomFichier)
 	while (getline(fichierMembre, ligne))
 	{
 		++compteurLigne;
-
+		// séparer chaque une des variables
 		vector<string> tokens = split(ligne, ',');
-
+		// verifier si il y a bien 5 varriable dans une ligne
 		if (tokens.size() != 5)
 		{
 			cout << format("Erreur : Ligne {} - Nombre delimiteurs invalide: {} - {}\n", compteurLigne, tokens.size(), ligne);
@@ -239,7 +286,7 @@ vector<membre> lireFichierMembre(const string& nomFichier)
 		}
 
 		membre listeMembre;
-
+		// verifer si les lignes de données sont bonnes
 		if (!tryParseInt(tokens[0], listeMembre.identifiantMembre))
 		{
 			cout << format("Erreur : Ligne {} - Identifiant membre '{}' invalide.\n", compteurLigne, tokens[0]);
@@ -268,9 +315,107 @@ vector<membre> lireFichierMembre(const string& nomFichier)
 			cout << format("Erreur : Ligne {} - amende '{}' invalide.\n", compteurLigne, tokens[4]);
 			continue;
 		}
-
+		// compter le nombre de fois que une ligne de membres est bonne 
+		compteurMembre += 1;
 		membreinfo.push_back(listeMembre);
 	}
 
 	return membreinfo;
 }
+// lire fichier reservations.txt
+vector<reservation> lireFichierReservation(const string& nomFichier, int& compteurReservation)
+{
+	// Créer un vecteur pour ajouter données
+	vector<reservation> Reservations;
+
+	// lire le fichier
+	ifstream fichierReservation;
+	fichierReservation.open(nomFichier, ios::in);
+
+	// verifier que le fichier existe
+	if (!fichierReservation.is_open())
+	{
+		cout << format("Erreur : impossible d'ouvrir le fichier {} en lecture.\n", nomFichier);
+		return Reservations;
+	}
+
+	int compteurLigne = 0;
+	string ligne;
+	while (getline(fichierReservation, ligne))
+	{
+		++compteurLigne;
+		// séparer chaque une des variables
+		vector<string> tokens = split(ligne, ':');
+		// verifier si il y a bien 2 varriable dans une ligne
+		if (tokens.size() != 2)
+		{
+			cout << format("Erreur : Ligne {} - Nombre delimiteurs invalide: {} - {}\n", compteurLigne, tokens.size(), ligne);
+			continue;
+		}
+
+		reservation reservationLivre;
+		// verifer si les lignes de données sont bonnes
+		if (!tryParseInt(tokens[0], reservationLivre.identifiantLivre))
+		{
+			cout << format("Erreur : Ligne {} - Identifiant livre '{}' invalide.\n", compteurLigne, tokens[0]);
+			continue;
+		}
+
+		if (!tryParseInt(tokens[1], reservationLivre.identifiantMembre))
+		{
+			cout << format("Erreur : Ligne {} - Identifiant membre '{}' invalide.\n", compteurLigne, tokens[1]);
+			continue;
+		}
+		// compter le nombre de fois que une ligne de reservations est bonne 
+		compteurReservation += 1;
+		Reservations.push_back(reservationLivre);
+	}
+
+	return Reservations;
+}
+
+
+
+//		bool tryParseInt(const string& chaine, int& entier)
+//		{
+//			try
+//			{
+//				if (!chaine.empty())
+//				{
+//					size_t indexConversion = 0;
+//					int entierTemporaire = stoi(chaine, &indexConversion);
+//		
+//					// Vérifier si toute la chaîne a été convertie
+//					if (indexConversion == chaine.size())
+//					{
+//						entier = entierTemporaire;
+//						return true;
+//					}
+//				}
+//			}
+//			catch (const exception&) {}
+//		
+//			return false;
+//		}
+//		// esseyer de faire marcher les amande
+//		bool tryParseDouble(const string& chaine, double& nombreVirgule)
+//		{
+//			try
+//			{
+//				if (!chaine.empty())
+//				{
+//					size_t indexConversion = 0;
+//					double nombreVirguleTemporaire = stod(chaine, &indexConversion);
+//		
+//					// Vérifier si toute la chaîne a été convertie
+//					if (indexConversion == chaine.size())
+//					{
+//						nombreVirgule = nombreVirguleTemporaire;
+//						return true;
+//					}
+//				}
+//			}
+//			catch (const exception&) {}
+//		
+//			return false;
+//		}

@@ -149,14 +149,6 @@
     <ClCompile Include="TP4_Blanchette_2688146.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <Text Include="C:\Users\Xavier\Downloads\420-1C6-JR_TP4_V1\emprunts.txt" />
-    <Text Include="C:\Users\Xavier\Downloads\420-1C6-JR_TP4_V1\livres.txt" />
-    <Text Include="C:\Users\Xavier\Downloads\420-1C6-JR_TP4_V1\reservations.txt" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="C:\Users\Xavier\Downloads\420-1C6-JR_TP4_V1\membres.csv" />
-  </ItemGroup>
-  <ItemGroup>
     <ClInclude Include="Chaine.h" />
     <ClInclude Include="Constantes.h" />
     <ClInclude Include="Emprunt.h" />
@@ -165,6 +157,14 @@
     <ClInclude Include="Membre.h" />
     <ClInclude Include="Reservation.h" />
     <ClInclude Include="Structs.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="emprunts.txt" />
+    <Text Include="livres.txt" />
+    <Text Include="reservations.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="membres.csv" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
