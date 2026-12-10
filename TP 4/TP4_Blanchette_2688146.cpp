@@ -312,7 +312,7 @@ vector<membre> lireFichierMembre(const string& nomFichier, int& compteurMembre)
 		}
 		if (!tryParseDouble(tokens[4], listeMembre.amende))
 		{
-			cout << format("Erreur : Ligne {} - amende '{}' invalide.\n", compteurLigne, tokens[4]);
+			cout << format("Erreur : Ligne {} - amende invalide.\n", compteurLigne);
 			continue;
 		}
 		// compter le nombre de fois que une ligne de membres est bonne 
@@ -373,49 +373,3 @@ vector<reservation> lireFichierReservation(const string& nomFichier, int& compte
 
 	return Reservations;
 }
-
-
-
-//		bool tryParseInt(const string& chaine, int& entier)
-//		{
-//			try
-//			{
-//				if (!chaine.empty())
-//				{
-//					size_t indexConversion = 0;
-//					int entierTemporaire = stoi(chaine, &indexConversion);
-//		
-//					// Vérifier si toute la chaîne a été convertie
-//					if (indexConversion == chaine.size())
-//					{
-//						entier = entierTemporaire;
-//						return true;
-//					}
-//				}
-//			}
-//			catch (const exception&) {}
-//		
-//			return false;
-//		}
-//		// esseyer de faire marcher les amande
-//		bool tryParseDouble(const string& chaine, double& nombreVirgule)
-//		{
-//			try
-//			{
-//				if (!chaine.empty())
-//				{
-//					size_t indexConversion = 0;
-//					double nombreVirguleTemporaire = stod(chaine, &indexConversion);
-//		
-//					// Vérifier si toute la chaîne a été convertie
-//					if (indexConversion == chaine.size())
-//					{
-//						nombreVirgule = nombreVirguleTemporaire;
-//						return true;
-//					}
-//				}
-//			}
-//			catch (const exception&) {}
-//		
-//			return false;
-//		}

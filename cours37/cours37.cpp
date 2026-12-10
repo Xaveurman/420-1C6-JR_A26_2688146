@@ -317,7 +317,7 @@ int main(int argc, char* argv[])
 	return 0;
 }
 
-bool tryParseInt(const string& chaine, int& entier)
+//bool tryParseInt(const string& chaine, int& entier)
 {
 	try
 	{
@@ -339,7 +339,7 @@ bool tryParseInt(const string& chaine, int& entier)
 	return false;
 }
 
-bool tryParseDouble(const string& chaine, double& nombreVirgule)
+//bool tryParseDouble(const string& chaine, double& nombreVirgule)
 {
 	try
 	{
@@ -389,7 +389,7 @@ void testerConversionDouble(const string& chaine)
 	}
 }
 
-vector<string> split(const string& chaine, char delimiteur)
+//vector<string> split(const string& chaine, char delimiteur)
 {
 	vector<string> tokens;
 

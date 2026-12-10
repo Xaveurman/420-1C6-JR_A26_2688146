@@ -140,7 +140,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="C:\Users\Xavier\Downloads\420-1C6-JR_TP4_V1\Chaine.cpp" />
+    <ClCompile Include="chaine.cpp" />
     <ClCompile Include="Emprunt.cpp" />
     <ClCompile Include="Fichier.cpp" />
     <ClCompile Include="Livre.cpp" />
