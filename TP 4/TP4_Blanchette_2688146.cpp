@@ -90,7 +90,7 @@ int main()
 	//
 	//}
 
-
+	bool doitRecommencerChoix = true;
 	int save = 1;
 	while (save != 0)
 	{
@@ -124,7 +124,26 @@ int main()
 		cin >> choix;
 
 
-		bool doitRecommencerChoix = true;
+	
+		ofstream fichierEcriture;
+		string nouveauLivre;
+		int choixLivre = 0;
+	//{
+	//	ifstream fichier("livre.txt");
+	//	string ligne;
+	//	string recherche = "Harry";
+	//	cout << "Trouvess : ";
+	//	cin >> recherche;
+	//	while (getline(fichier, ligne))
+	//	{
+	//		if (ligne.find(recherche) != string::npos)
+	//		{
+	//			cout << "Trouve : " << ligne << endl;
+	//		}
+	//	}
+	//
+	//	fichier.close();
+	//}
 		while (doitRecommencerChoix == true) 
 		{
 
@@ -147,10 +166,10 @@ int main()
 				switch (choix1)
 				{
 				case 1:
-					cout << "ID		 Titre						    Auteur				            Genre            Annee  Copies\n";
-					cout << "-----------------------------------------------------------------------------------------------------\n";
+					cout << "ID		 Titre				    Auteur			   Genre		       Annee  Copies\n";
+					cout << "-------------------------------------------------------------------------------------------------------------------------\n";
 					for (size_t i = 0; i < infoLivre.size(); i++)
-						cout << format("{}	{}		{}		{}		{}		{}\n",
+						cout << format("{:<3}	{:<27}		{:<27}		{:<3}		{:<4}		{:<3}\n",
 
 							infoLivre[i].identifiantLivre,
 							infoLivre[i].nomLivre,
@@ -158,30 +177,141 @@ int main()
 							infoLivre[i].typeLivre,
 							infoLivre[i].datePublication,
 							infoLivre[i].nombreCopie);
-
-				}
-				doitRecommencerChoix = true;
-				break;
-
-			case 2:
+					doitRecommencerChoix = true;
+					break;
+				case 2:
 				//char rechercheLivre = 'x';
 				//cin >> rechercheLivre;
 
 				doitRecommencerChoix = true;
 				break;
 			case 3:
-				// ofstream fichierEcriture;
-				// fichierEcriture.open("Livre.txt", ios::app);
-				// cout << "Ecrire le noveau livre : ";
-				// char nouveauLivre = 'o';
-				// cin >> nouveauLivre;
-				// fichierEcriture << nouveauLivre;
-				// doitRecommencerChoix = true;
+				// modifier le nombre de copie d'un livre
+				fichierEcriture.open("livres.txt", ios::app);
+				if (fichierEcriture.is_open()) {
+					
+					cout << "Entrer l'id unique du nouveau livre : ";
+
+					
+					cin >> nouveauLivre;
+					if (true)
+					{
+						fichierEcriture << nouveauLivre << ";";
+						
+						cout << "Entrer le nom du nouveau livre : ";
+						cin >> nouveauLivre;
+						if (true)
+						{
+							fichierEcriture << nouveauLivre << ";";
+							
+							cout << "Entrer le nom de l'auteur du nouveau livre : ";
+							cin >> nouveauLivre;
+							
+								if (true)
+								{
+									fichierEcriture << nouveauLivre << ";";
+									cout << "Entrer le genre du livre du nouveau livre : \n";
+									cout << "Genres:\n";
+									cout << "1) Roman\n";
+									cout << "2) Policier\n";
+									cout << "3) Science - fiction\n";
+									cout << "4) Histoire\n";
+									cout << "5) Jeunesse\n";
+									cout << ":";
+									cin >> choixLivre;
+									switch (choixLivre)
+									{
+										case 1:
+											fichierEcriture << choixLivre << ";";
+											break;
+										case 2:
+											fichierEcriture << choixLivre << ";";
+											break;
+										case 3:
+											fichierEcriture << choixLivre << ";";
+											break;
+										case 4:
+											fichierEcriture << choixLivre << ";";
+											break;
+										case 5:
+											fichierEcriture << choixLivre << ";";
+											break;
+										default:
+											cout << "Non";
+											break;
+									}
+									if (true)
+									{									
+
+										cout << "Entrer l'année du nouveau livre : ";
+										cin >> nouveauLivre;
+									}
+									else
+									{
+										cout << "Non";
+									}
+									if (true)
+									{
+										fichierEcriture << nouveauLivre << ";";
+										cout << "Entrer le nombre d'exemplaire du nouveau livre : ";
+										cin >> nouveauLivre;
+										if (true)
+										{
+											fichierEcriture << nouveauLivre << ";\n";
+										}
+									}
+									else
+									{
+										cout << "Non";
+									}
+									
+									
+								
+								}
+							}
+							else
+							{
+								cout << "Non";
+							}
+						}
+						else
+						{
+							cout << "Non";
+						}
+					}
+					else
+					{
+						cout << "Non";
+					}
+					
+				
+			
 				break;
 			case 4:
-				cout << "\nallo\n\n";
+				//ofstream fichierEcriture;
+				//fichierEcriture.open("Livre.txt", ios::app);
+				//cout << "Ecrire le noveau livre : ";
+				//char nouveauLivre = 'o';
+				//cin >> nouveauLivre;
+				//fichierEcriture << nouveauLivre;
+				//doitRecommencerChoix = true;
 				doitRecommencerChoix = true;
 				break;
+			case 5:
+
+					
+		
+					return 0;
+				
+
+				doitRecommencerChoix = false;
+				break;	
+			case 0:
+				save = 0;
+				doitRecommencerChoix = false;
+				break;
+				}
+			
 			case 0:
 				save = 0;
 				doitRecommencerChoix = false;
