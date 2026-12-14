@@ -162,14 +162,14 @@ int main()
 
 				cout << "Entrer votre choix :";
 				int choix1;
-				cin >> choix1;
+				cin >> choix1; 
 				switch (choix1)
 				{
 				case 1:
-					cout << "ID		 Titre				    Auteur			   Genre		       Annee  Copies\n";
-					cout << "-------------------------------------------------------------------------------------------------------------------------\n";
-					for (size_t i = 0; i < infoLivre.size(); i++)
-						cout << format("{:<3}	{:<27}		{:<27}		{:<3}		{:<4}		{:<3}\n",
+					cout << "ID	 Titre				Auteur			      Genre		 Annee	    Copies\n";
+					cout << "-----------------------------------------------------------------------------------------------------------\n";
+					for (size_t i = 0; i < infoLivre.size(); i++) // énumérer tout les livres valide dans le terminal
+						cout << format("{:<3}	{:<20}		{:<20}		{:<3}		{:<4}		{:<3}\n",
 
 							infoLivre[i].identifiantLivre,
 							infoLivre[i].nomLivre,
@@ -180,11 +180,41 @@ int main()
 					doitRecommencerChoix = true;
 					break;
 				case 2:
-				//char rechercheLivre = 'x';
-				//cin >> rechercheLivre;
+				{
+				
+					cout << "\nEntrer le nom du livre a rechercher : ";
+					cin.ignore();    // vide le cin car sinon il lit genre \n
+					string recherche;
+					getline(cin, recherche);  // enregistrer la ligne de texte dans variable recherche
 
-				doitRecommencerChoix = true;
-				break;
+					bool trouve = false; // crée une boucle pour qu'il trouve plusieur livres
+					cout << "ID	 Titre				Auteur			      Genre		 Annee	    Copies\n";
+					cout << "-----------------------------------------------------------------------------------------------------------\n";
+					for (size_t i = 0; i < infoLivre.size(); i++)
+					{
+						// .find() recherche le nom parmi .nomLivre dans livres.txt
+						// string::npos regarde si une position est bonne et valide la recherche 
+
+						if (infoLivre[i].nomLivre.find(recherche) != string::npos)
+						{
+							cout << format("{:<3}	{:<20}		{:<20}		{:<3}		{:<4}		{:<3}\n",
+								infoLivre[i].identifiantLivre,
+								infoLivre[i].nomLivre,
+								infoLivre[i].auteur,
+								infoLivre[i].typeLivre,
+								infoLivre[i].datePublication,
+								infoLivre[i].nombreCopie);
+							trouve = true;// boucle continue pour trouver les autre correct
+							
+						}
+					}
+
+					if (!trouve)
+						cout << "\npas de livres trouver\n";
+
+					break;  
+				}
+
 			case 3:
 				// modifier le nombre de copie d'un livre
 				fichierEcriture.open("livres.txt", ios::app);
@@ -285,7 +315,7 @@ int main()
 					}
 					
 				
-			
+				
 				break;
 			case 4:
 				//ofstream fichierEcriture;

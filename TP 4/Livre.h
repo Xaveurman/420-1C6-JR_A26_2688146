@@ -14,3 +14,5 @@ struct livre
 	int datePublication = 0;
 	int nombreCopie = 0;
 };
+
+void rechercherLivre();

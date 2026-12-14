@@ -138,6 +138,12 @@ vector<livre> lireFichierLivre(const string& nomFichier)
 			cout << format("Erreur : Ligne {} - nombre copie '{}' invalide.\n", compteurLigne, tokens[5]);
 			continue;
 		}
+		if (infoLivre.typeLivre < 0 || infoLivre.typeLivre > 99)
+		{
+			cout << format("Erreur : Ligne {} invalide.\n", compteurLigne);
+			continue;
+		}
+
 		livres.push_back(infoLivre);
 	}
 
@@ -206,6 +212,12 @@ vector<membre> lireFichierMembre(const string& nomFichier)
 			cout << format("Erreur : Ligne {} - amende invalide.\n", compteurLigne);
 			continue;
 		}
+		if (listeMembre.typeMembre < 0 || listeMembre.typeMembre > 4)
+		{
+			cout << format("Erreur : Ligne {} invalide.\n", compteurLigne);
+			continue;
+		}
+
 
 		membreinfo.push_back(listeMembre);
 	}
