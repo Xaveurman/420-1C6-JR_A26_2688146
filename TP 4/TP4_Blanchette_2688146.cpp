@@ -31,6 +31,7 @@ bool tryParseDouble(const string& chaine, double& nombreVirgule);
 
 int main()
 {
+
 	setlocale(LC_ALL, "en_CA.UTF-8");
 
 	// EMPRUNT LIVRE
@@ -62,7 +63,7 @@ int main()
 	//		infoLivre[i].nombreCopie);
 	//}
 
-	
+
 	// Liste Membre
 	vector<membre> listeMembre = lireFichierMembre(FICHIER_MEMBRE_LECTURE);
 
@@ -77,7 +78,7 @@ int main()
 	//		listeMembre[i].amende);
 	//}
 
-	
+
 	// reservatuion livre
 	vector<reservation> reservationLivre = lireFichierReservation(FICHIER_RESERVATION_LECTURE);
 
@@ -109,6 +110,8 @@ int main()
 		cout << format("- {} membres\n", listeMembre.size());
 		cout << format("- {} emprunts actifs\n", empruntLivre.size());
 		cout << format("- {} reservations actives\n\n", reservationLivre.size());
+		cout << format("- {}\n\n", infoLivre[0].nombreCopie);
+		cout << format("- {}\n\n", infoLivre[0].nomLivre);
 
 		cout << "-- - Menu principal-- -\n\n";
 
@@ -124,27 +127,12 @@ int main()
 		cin >> choix;
 
 
-	
+
 		ofstream fichierEcriture;
 		string nouveauLivre;
 		int choixLivre = 0;
-	//{
-	//	ifstream fichier("livre.txt");
-	//	string ligne;
-	//	string recherche = "Harry";
-	//	cout << "Trouvess : ";
-	//	cin >> recherche;
-	//	while (getline(fichier, ligne))
-	//	{
-	//		if (ligne.find(recherche) != string::npos)
-	//		{
-	//			cout << "Trouve : " << ligne << endl;
-	//		}
-	//	}
-	//
-	//	fichier.close();
-	//}
-		while (doitRecommencerChoix == true) 
+
+		while (doitRecommencerChoix == true)
 		{
 
 			switch (choix)
@@ -162,7 +150,7 @@ int main()
 
 				cout << "Entrer votre choix :";
 				int choix1;
-				cin >> choix1; 
+				cin >> choix1;
 				switch (choix1)
 				{
 				case 1:
@@ -181,13 +169,17 @@ int main()
 					break;
 				case 2:
 				{
-				
-					cout << "\nEntrer le nom du livre a rechercher : ";
-					cin.ignore();    // vide le cin car sinon il lit genre \n
-					string recherche;
-					getline(cin, recherche);  // enregistrer la ligne de texte dans variable recherche
 
-					bool trouve = false; // crée une boucle pour qu'il trouve plusieur livres
+					cout << "\nEntrer le nom du livre a rechercher : ";
+
+					// Vider le cin car sinon il lit genre \n
+					cin.ignore();    
+
+					// Enregistrer la ligne de texte dans variable recherche
+					string recherche;
+					getline(cin, recherche);  
+					// Crée une boucle pour qu'il trouve plusieur livres
+					bool trouve = false; 
 					cout << "ID	 Titre				Auteur			      Genre		 Annee	    Copies\n";
 					cout << "-----------------------------------------------------------------------------------------------------------\n";
 					for (size_t i = 0; i < infoLivre.size(); i++)
@@ -205,38 +197,72 @@ int main()
 								infoLivre[i].datePublication,
 								infoLivre[i].nombreCopie);
 							trouve = true;// boucle continue pour trouver les autre correct
-							
+
 						}
 					}
 
 					if (!trouve)
 						cout << "\npas de livres trouver\n";
 
-					break;  
+					break;
 				}
+				case 3:
+				{
+					cout << "Entrer l'ID du livre a modifier : ";
+					int idRecherche;
+					cin >> idRecherche;
 
-			case 3:
-				// modifier le nombre de copie d'un livre
-				fichierEcriture.open("livres.txt", ios::app);
-				if (fichierEcriture.is_open()) {
-					
-					cout << "Entrer l'id unique du nouveau livre : ";
-
-					
-					cin >> nouveauLivre;
-					if (true)
+					bool trouve = false;
+					for (size_t i = 0; i < infoLivre.size(); i++)
 					{
-						fichierEcriture << nouveauLivre << ";";
-						
-						cout << "Entrer le nom du nouveau livre : ";
+						if (infoLivre[i].identifiantLivre == idRecherche)
+						{
+							cout << "Entrer le nouveau nombre de copies : ";
+							int nouveauNombre = 0;
+							cin >> nouveauNombre;
+
+							int ancienNombreCopie = 0;
+
+							ancienNombreCopie = infoLivre[i].nombreCopie;
+
+							infoLivre[i].nombreCopie = nouveauNombre;
+
+							cout << format("Livre {} passe de {} a {} copies.\n", idRecherche, ancienNombreCopie, nouveauNombre);
+							trouve = true;
+							break;
+						}
+					}
+
+					if (!trouve)
+						cout << format("Erreur : le livre {} n'existe pas.\n", idRecherche);
+
+					break;
+				}
+				doitRecommencerChoix = true;
+				break;
+				case 4:
+					// Modifier le nombre de copie d'un livre
+					fichierEcriture.open("livres.txt", ios::app);
+					if (fichierEcriture.is_open()) {
+
+						// Crée un id pour le nouveau livre
+						cout << "Entrer l'id unique du nouveau livre : ";
+
+						// TODO faire un while qui fait loperation jusqu'a se que sa marche 
 						cin >> nouveauLivre;
 						if (true)
 						{
 							fichierEcriture << nouveauLivre << ";";
-							
-							cout << "Entrer le nom de l'auteur du nouveau livre : ";
+
+							cout << "Entrer le nom du nouveau livre : ";
 							cin >> nouveauLivre;
-							
+							if (true)
+							{
+								fichierEcriture << nouveauLivre << ";";
+
+								cout << "Entrer le nom de l'auteur du nouveau livre : ";
+								cin >> nouveauLivre;
+
 								if (true)
 								{
 									fichierEcriture << nouveauLivre << ";";
@@ -251,27 +277,27 @@ int main()
 									cin >> choixLivre;
 									switch (choixLivre)
 									{
-										case 1:
-											fichierEcriture << choixLivre << ";";
-											break;
-										case 2:
-											fichierEcriture << choixLivre << ";";
-											break;
-										case 3:
-											fichierEcriture << choixLivre << ";";
-											break;
-										case 4:
-											fichierEcriture << choixLivre << ";";
-											break;
-										case 5:
-											fichierEcriture << choixLivre << ";";
-											break;
-										default:
-											cout << "Non";
-											break;
+									case 1:
+										fichierEcriture << choixLivre << ";";
+										break;
+									case 2:
+										fichierEcriture << choixLivre << ";";
+										break;
+									case 3:
+										fichierEcriture << choixLivre << ";";
+										break;
+									case 4:
+										fichierEcriture << choixLivre << ";";
+										break;
+									case 5:
+										fichierEcriture << choixLivre << ";";
+										break;
+									default:
+										cout << "Non";
+										break;
 									}
 									if (true)
-									{									
+									{
 
 										cout << "Entrer l'année du nouveau livre : ";
 										cin >> nouveauLivre;
@@ -294,9 +320,9 @@ int main()
 									{
 										cout << "Non";
 									}
-									
-									
-								
+
+
+
 								}
 							}
 							else
@@ -313,40 +339,64 @@ int main()
 					{
 						cout << "Non";
 					}
-					
-				
-				
-				break;
-			case 4:
-				//ofstream fichierEcriture;
-				//fichierEcriture.open("Livre.txt", ios::app);
-				//cout << "Ecrire le noveau livre : ";
-				//char nouveauLivre = 'o';
-				//cin >> nouveauLivre;
-				//fichierEcriture << nouveauLivre;
-				//doitRecommencerChoix = true;
-				doitRecommencerChoix = true;
-				break;
-			case 5:
 
-					
-		
-					return 0;
-				
 
-				doitRecommencerChoix = false;
-				break;	
-			case 0:
-				save = 0;
-				doitRecommencerChoix = false;
-				break;
+
+					break;
+
+				case 5:
+				{
+					cout << "Identifiant du livre : ";
+					int idRecherche;
+					cin >> idRecherche;
+
+					bool trouve = false;
+					for (size_t i = 0; i < infoLivre.size(); i++)
+					{
+						if (infoLivre[i].identifiantLivre == idRecherche)
+						{
+							cout << format("\nSupprimer le livre {} ? (O/N) : ", infoLivre[i].nomLivre);
+							char confirmation;
+							cin >> confirmation;
+
+							if (confirmation == 'o' || confirmation == 'O')
+							{
+
+								infoLivre.erase(infoLivre.begin() + i);
+								cout << "Livre supprimer\n";
+							}
+							else if (confirmation == 'n' || confirmation == 'N')
+							{
+								cout << "Suppression annulee\n";
+							}
+							else
+							{
+								cout << format("Erreur : choix {} invalide, la valeur doit etre 'O' ou 'N'.\n", confirmation);
+							}
+
+							trouve = true;
+							break;
+						}
+					}
+
+					if (!trouve)
+						cout << "Erreur : le livre {} n'existe pas.\n", idRecherche;
+
+					doitRecommencerChoix = true;
 				}
-			
-			case 0:
-				save = 0;
-				doitRecommencerChoix = false;
-				break;
-			} // switch
+				case 0:
+					save = 0;
+					doitRecommencerChoix = false;
+					break;
+					} // switch
+	
+				
+				case 0:
+					save = 1;
+					doitRecommencerChoix = false;
+					break;
+
+			}
 		}
 	}
 }
